@@ -1,0 +1,7 @@
+.next
+node_modules
+_private
+bun.lock
+coverage
+lib/tlds.json
+next-env.d.ts
