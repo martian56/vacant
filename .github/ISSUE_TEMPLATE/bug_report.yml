@@ -1,0 +1,44 @@
+name: Bug report
+description: Report something that is not working as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The query you typed and what you did.
+      placeholder: |
+        1. Search for ...
+        2. Press Enter
+        3. See ...
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: OpenRouter model
+      description: The value of OPENROUTER_MODEL, if you changed it.
+      placeholder: google/gemini-3.5-flash
+  - type: dropdown
+    id: run-mode
+    attributes:
+      label: How are you running Vacant?
+      options:
+        - bun dev
+        - bun run build and start
+        - Docker
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Relevant server or browser console output.
+      render: shell
