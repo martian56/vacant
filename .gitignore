@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+build
+coverage
+
+.env
+.env*.local
+
+_private
+
+*.log
+.DS_Store
+Thumbs.db
+.idea
+.vscode
