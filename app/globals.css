@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: #fafafa;
+  --color-surface: #ffffff;
+  --color-ink: #171717;
+  --color-muted: #71717a;
+  --color-faint: #a1a1aa;
+  --color-divider: #e5e5e5;
+  --color-accent: #0a72ef;
+  --color-available: #16a34a;
+  --color-taken: #a1a1aa;
+  --color-error: #dc2626;
+  --color-warning: #ca8a04;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .shadow-border {
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.08),
+      0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+
+  .shadow-border-strong {
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.12),
+      0 4px 12px rgba(0, 0, 0, 0.06);
+  }
+}
+
+@keyframes vacant-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes vacant-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-rise {
+    animation: vacant-rise 180ms ease-out both;
+  }
+
+  .animate-dot {
+    animation: vacant-pulse 1100ms ease-in-out infinite;
+  }
+}
