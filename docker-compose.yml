@@ -1,0 +1,11 @@
+services:
+  vacant:
+    build: .
+    image: ghcr.io/martian56/vacant:latest
+    ports:
+      - '3000:3000'
+    environment:
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      - OPENROUTER_MODEL=${OPENROUTER_MODEL:-}
+      - DOMAINR_RAPIDAPI_KEY=${DOMAINR_RAPIDAPI_KEY:-}
+    restart: unless-stopped
